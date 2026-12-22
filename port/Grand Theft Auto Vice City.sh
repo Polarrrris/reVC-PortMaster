@@ -51,9 +51,9 @@ fi
 
 export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 
-# Vulkan: locked to 30 fps (the game's frame limiter) with vsync
+# Vulkan: 30 Hz game logic with interpolated frames, paced by vsync. Needs the frame limiter off.
 VS=$(sed -n 's/^VSync=//p' reVC.ini)
-sed -i -e 's/^FrameLimiter=.*/FrameLimiter=1/' -e 's/^VSync=.*/VSync=1/' reVC.ini
+sed -i -e 's/^FrameLimiter=.*/FrameLimiter=0/' -e 's/^VSync=.*/VSync=1/' reVC.ini
 
 $GPTOKEYB "reVC_vk" &
 pm_platform_helper "$GAMEDIR/reVC_vk"
@@ -62,7 +62,7 @@ START=$SECONDS
 # no usable Vulkan driver: reVC_vk fails at startup, fall back to OpenGL ES
 if [ $? -ne 0 ] && [ $((SECONDS - START)) -lt 10 ]; then
   pm_gptokeyb_finish
-  sed -i -e "s/^VSync=.*/VSync=$VS/" reVC.ini
+  sed -i -e "s/^FrameLimiter=.*/FrameLimiter=1/" -e "s/^VSync=.*/VSync=$VS/" reVC.ini
   $GPTOKEYB "reVC" &
   ./reVC
 fi
