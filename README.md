@@ -31,13 +31,15 @@ in the release zip.
 
 ## Build from source
 
-The source of `reVC_vk` is the patch in [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan). It has everything:
+The complete source of `reVC_vk` is in [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan): the game,
 the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files.
-Follow the guide there for a PC build. For aarch64, run its `build.sh` once to get the patched `source/`
-directory, then cross-compile that with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
+Follow the guide there for a PC build. For aarch64, cross-compile it with a toolchain file and a Debian 13
+sysroot (SDL2, Vulkan, OpenAL, mpg123):
 
 ```sh
-cmake -S source -B build-a64 -DCMAKE_TOOLCHAIN_FILE=/path/to/aarch64.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+git clone https://github.com/Polarrrris/reVC-Vulkan.git
+git -C reVC-Vulkan submodule update --init --depth=1 vendor/librw
+cmake -S reVC-Vulkan -B build-a64 -DCMAKE_TOOLCHAIN_FILE=/path/to/aarch64.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCMAKE_C_FLAGS="-fno-strict-aliasing -fwrapv" \
   -DCMAKE_CXX_FLAGS="-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks" \
   -DLIBRW_PLATFORM=GL3 -DLIBRW_GL3_GFXLIB=SDL2 -DLIBRW_GL3_VULKAN=ON \
