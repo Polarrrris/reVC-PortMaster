@@ -9,5 +9,5 @@ libvulkan-dev
 ninja-build
 pkgconf
 python3
-spirv-tools-dev
+spirv-tools
 unzip
