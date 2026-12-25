@@ -6,10 +6,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 sources=$(realpath "$1") out=$(realpath "$2")
 export PORTS=$sources/PortMaster-Ports JOBS; JOBS=$(nproc)
-# The compiler and flags of the releases: for the Cortex-A35 of the R36S, and no a * b + c in one step, which rounds
-# differently from the PC game and changes how it plays
-flags="-mcpu=cortex-a35 -ffp-contract=off"
-CC="clang $flags" CXX="clang++ $flags" "$sources/reVC-Vulkan/build.sh" "$PWD/build" ON
+# The compiler of the releases, with the same flags: the PC game's, nothing for one processor
+CC=clang CXX=clang++ "$sources/reVC-Vulkan/build.sh" "$PWD/build" ON
 program=$PWD/build/src/reVC import=$sources/reVC-Vulkan/utils/ps2import/ps2import.cpp
 "$PORTS/tools/check-program.sh" "$program"
 strip -o "$out/reVC_vk" "$program"
