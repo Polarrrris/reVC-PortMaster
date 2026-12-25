@@ -23,11 +23,15 @@ cd "$GAMEDIR"
 
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# No game files yet: they are made from the player's PS2 disc, an .iso or .chd in this folder (the PC version's can be copied here instead)
 if [ ! -d "$GAMEDIR/data" ]; then
-  pm_message "Missing game files. Copy original game files to ports/gtavc."
-  sleep 5
-  pm_finish
-  exit 1
+  source "$GAMEDIR/disc.sh"
+  DISC_ID=SLUS_205.52 DISC_MB=2300 DISC_TO="$GAMEDIR" DISC_LAST=data
+  disc_make() {
+    [ -d "$GAMEDIR/reVC-data" ] || { echo "Files of this port are missing, install it again."; return 1; }
+    "$GAMEDIR/ps2import" "$1" "$2" "$GAMEDIR/reVC-data"
+  }
+  disc_import || { pm_finish; exit 1; }
 fi
 
 # settings: this port's own at first. ps2import (the PS2 version's data) leaves a reVC.ini with nothing but [PS2]

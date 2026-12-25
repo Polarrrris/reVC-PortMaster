@@ -4,15 +4,19 @@ reVC (GTA: Vice City, from [nosro1/re3](https://github.com/nosro1/re3) branch `m
 librw Vulkan backend from [librw-vulkan](https://github.com/Polarrrris/librw-vulkan), packaged as a
 PortMaster port. Tested on the R36S (Mali-G31, dArkOS).
 
-No game data is included. You need the files of the classic PC version (2003, not the Definitive Edition, 2021).
-Or your disc of the US PS2 version: [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan#readme)'s `ps2import` makes a game folder
-from its image on a Linux PC. Copy that folder's contents instead of the PC files. It needs the Vulkan build.
+No game data is included. You need your own disc of the American PS2 version, or the files of the classic PC version.
 
 ## Install
 
-1. Download `gtavc.zip` from [Releases](../../releases) and unzip it into `roms/ports/`.
-2. Copy all files from the original game into `roms/ports/gtavc/`.
-3. Start "Grand Theft Auto Vice City" from Ports.
+1. Download `gtavc.zip` from [Releases](../../releases) and unzip it into `roms/ports/`, or install it with PortMaster through the [PortMaster-Ports](https://github.com/Polarrrris/PortMaster-Ports) source.
+2. Copy the image of your own American PS2 disc (SLUS-20552, v4.00) into `roms/ports/gtavc/`: an `.iso` (3.8 GB) or a `.chd` (about 1.7 GB), with any file name.
+3. Start "Grand Theft Auto Vice City" from Ports. The first start makes the game's files from the image, which takes some minutes and needs 2.6 GB more. Then the game starts, and you can delete the image.
+
+If the card has no room for both, run `ps2import DISC.iso NEW_FOLDER` of [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan#readme) on a Linux PC and copy the contents of the folder it makes into `gtavc/`.
+
+**With the PC version:** instead of step 2, copy all files of the classic version (2003, not the Definitive Edition) into `gtavc/`.
+
+The PS2 version needs the Vulkan build, see below.
 
 The package is the official PortMaster port
 ([PortMaster-MV-New `ports/gtavc`](https://github.com/PortsMaster-MV/PortMaster-MV-New/tree/main/ports/gtavc))
