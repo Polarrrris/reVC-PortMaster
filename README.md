@@ -5,6 +5,8 @@ librw Vulkan backend from [librw-vulkan](https://github.com/Polarrrris/librw-vul
 PortMaster port. Tested on the R36S (Mali-G31, dArkOS).
 
 No game data is included. You need the files of the classic PC version (2003, not the Definitive Edition, 2021).
+Or your disc of the US PS2 version: [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan#readme)'s `ps2import` makes a game folder
+from its image on a Linux PC. Copy that folder's contents instead of the PC files. It needs the Vulkan build.
 
 ## Install
 
@@ -19,8 +21,10 @@ with these changes:
 - `gtavc/reVC_vk` is the Vulkan build. The official `reVC` (OpenGL ES) and `reVC_gl` (desktop GL) stay.
 - The launcher runs `reVC_vk` with vsync. The game logic stays at 30 Hz and the frames in between are
   interpolated, up to the screen's refresh rate (60 Hz on the R36S). Cutscenes, menus and replays are not
-  interpolated. If `reVC_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `reVC`.
+  interpolated. **Options > Graphics Setup** has the frame rate (30 turns the interpolation off), PS2 Graphics and
+  PS2 Alpha Test, which keeps the soft edges of plants from hiding what is behind them. If `reVC_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `reVC`.
   Devices with desktop GL use `reVC_gl`, as before. Both OpenGL builds are locked to 30 fps.
+- Your settings (`gtavc/reVC.ini`) are kept when you update. The first launch makes them from `reVC.ini.default`.
 - `gtavc/licenses/` holds the licenses of the libraries built into `reVC_vk`.
 
 The first launch builds the Vulkan pipeline and texture caches in `gtavc/vkcache`, so the first minutes

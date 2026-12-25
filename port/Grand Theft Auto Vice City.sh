@@ -30,9 +30,16 @@ if [ ! -d "$GAMEDIR/data" ]; then
   exit 1
 fi
 
-# reVC files overwrite some of the game's, so they are installed after the game files
+# settings: this port's own at first. ps2import (the PS2 version's data) leaves a reVC.ini with nothing but [PS2]
+if ! grep -qs '^\[Bindings\]' reVC.ini; then
+  grep -qs '^\[PS2\]' reVC.ini && touch ps2data.txt
+  { cat reVC.ini.default; echo; cat reVC.ini 2>/dev/null; } > reVC.ini.new
+  mv reVC.ini.new reVC.ini
+fi
+
+# reVC files overwrite some of the game's, so they are installed after the game files. ps2import has put them in already
 if [ -d "$GAMEDIR/reVC-data" ]; then
-  cp -rf "$GAMEDIR/reVC-data"/* "$GAMEDIR" && rm -rf "$GAMEDIR/reVC-data"
+  { [ -f ps2data.txt ] || cp -rf "$GAMEDIR/reVC-data"/* "$GAMEDIR"; } && rm -rf "$GAMEDIR/reVC-data"
 fi
 
 chmod +x reVC reVC_gl reVC_vk
@@ -51,9 +58,9 @@ fi
 
 export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 
-# Vulkan: 30 Hz game logic with interpolated frames, paced by vsync. Needs the frame limiter off.
+# Vulkan: 30 Hz game logic, paced by vsync. The menu's Frame Rate (FrameLimiter, FrameRateCap) stays as chosen.
 VS=$(sed -n 's/^VSync=//p' reVC.ini)
-sed -i -e 's/^FrameLimiter=.*/FrameLimiter=0/' -e 's/^VSync=.*/VSync=1/' reVC.ini
+sed -i 's/^VSync=.*/VSync=1/' reVC.ini
 
 $GPTOKEYB "reVC_vk" &
 pm_platform_helper "$GAMEDIR/reVC_vk"

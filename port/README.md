@@ -6,7 +6,7 @@ The Vulkan renderer is [librw-vulkan](https://github.com/Polarrrris/librw-vulkan
 
 ## Installation
 
-Copy all files from the original game into `ports/gtavc/`.
+Copy all files from the original game into `ports/gtavc/`, or the folder that `ps2import` of [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan) makes from your disc of the US PS2 version.
 
 The game requires assets from the classic version released in 2003 (not the Definitive Edition, 2021).
 Versions from Steam (no longer available to buy) and Rockstar Store are confirmed to work fine.
