@@ -1,0 +1,21 @@
+name: build
+
+# A pre-release when the sources have something new, or this repository has. To give it to everyone, play it, then edit
+# the release and untick "Set as a pre-release".
+on:
+  push:
+    branches: [main]
+    paths: ["port/**", "cache/**", "ci/**", "pack.sh", ".github/workflows/**"]
+  schedule:
+    - cron: "33 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  port:
+    uses: Polarrrris/PortMaster-Ports/.github/workflows/build-port.yml@main
+    with:
+      sources: reVC-Vulkan PortMaster-Ports
+      zip: gtavc.zip

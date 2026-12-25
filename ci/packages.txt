@@ -1,0 +1,13 @@
+cmake
+curl
+g++
+glslang-dev
+libmpg123-dev
+libopenal-dev
+libsdl2-dev
+libvulkan-dev
+ninja-build
+pkgconf
+python3
+spirv-tools-dev
+unzip
