@@ -1,0 +1,20 @@
+name: publish
+
+# Makes a full release of the test version "nightly": the same file, with a version number. Start it by hand when enough
+# has come together and that file was played on a handheld.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Like v1.9; empty: the next one"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: Polarrrris/PortMaster-Ports/.github/workflows/publish-port.yml@main
+    with:
+      version: ${{ inputs.version }}

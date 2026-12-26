@@ -1,7 +1,7 @@
 name: build
 
-# A pre-release when the sources have something new, or this repository has. To give it to everyone, play it, then edit
-# the release and untick "Set as a pre-release".
+# Renews the test version (the pre-release "nightly") when the sources have something new, or this repository has. It takes
+# no version number. To give it to everyone, play it, then run "publish" (publish.yml).
 on:
   push:
     branches: [main]
