@@ -4,6 +4,8 @@ Thanks to halpz and the [re3](https://github.com/halpz/re3) project, [Nosro1](ht
 
 The Vulkan renderer is [librw-vulkan](https://github.com/Polarrrris/librw-vulkan). On devices with a Vulkan driver the game uses it (`reVC_vk`), otherwise it falls back to OpenGL ES (`reVC`). With Vulkan the game logic runs at 30 Hz and the frames in between are interpolated, up to the screen's refresh rate; the OpenGL builds are locked to 30 fps. The first launch is slower while shaders and textures are cached in `ports/gtavc/vkcache`.
 
+On a handheld with two built-in panels and a Vulkan driver, the second one shows the map and the weapons and turns the camera by touch.
+
 ## Installation
 
 1. Copy the image of your own American PS2 disc (SLUS-20552, v4.00) into `roms/ports/gtavc/`: an `.iso` (3.8 GB) or a `.chd` (about 1.7 GB), with any file name.

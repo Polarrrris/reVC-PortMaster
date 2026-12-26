@@ -31,6 +31,20 @@ with these changes:
 - Your settings (`gtavc/reVC.ini`) are kept when you update. The first launch makes them from `reVC.ini.default`.
 - `gtavc/licenses/` holds the licenses of the libraries built into `reVC_vk`.
 
+## Two screens
+
+On a handheld with two built-in panels, `reVC_vk` shows the map, the weapons and the player's state on the second one.
+Touch it to choose a weapon, to open the big map (two fingers zoom) or the pause menu, and drag on the map to turn the
+camera. The upper picture is then free of the map and the counters. It needs a system with a Vulkan driver whose SDL sees
+both panels as displays; everywhere else nothing changes. It is new and was only tested on a PC with a simulated second
+display so far (the touch part also on a handheld), reports are welcome.
+
+Environment variables, for the launcher:
+
+- `RW_VK_SECOND_SCREEN=0` turns it off.
+- `SECOND_SCREEN_TOUCH=/dev/input/eventN` picks the touch screen, by default the first one.
+- `SECOND_SCREEN_TOUCH_MAP`: `s` swaps the axes, `x` and `y` turn them round, for example `sx`.
+
 The first launch builds the Vulkan pipeline and texture caches in `gtavc/vkcache`, so the first minutes
 stutter more.
 
@@ -40,7 +54,9 @@ in the release zip.
 ## Build from source
 
 The complete source of `reVC_vk` is in [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan): the game,
-the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files.
+the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. The second
+screen is only in this port: `ci/second-screen.patch` for reVC-Vulkan and `ci/librw-second-screen.patch` for its `vendor/librw`,
+which `ci/build.sh` applies.
 Follow the guide there for a PC build. For aarch64, cross-compile it with a toolchain file and a Debian 13
 sysroot (SDL2, Vulkan, OpenAL, mpg123):
 

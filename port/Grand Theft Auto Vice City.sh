@@ -66,6 +66,13 @@ export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 VS=$(sed -n 's/^VSync=//p' reVC.ini)
 sed -i 's/^VSync=.*/VSync=1/' reVC.ini
 
+# Two built-in panels: the map, the weapons and a touch camera on the second one. A television doesn't count
+PANELS=0
+for panel in /sys/class/drm/card*-{DSI,eDP,LVDS,DPI}-*/status; do
+  [ "$(cat "$panel" 2>/dev/null)" = connected ] && PANELS=$((PANELS + 1))
+done
+[ $PANELS -ge 2 ] && export RW_VK_SECOND_SCREEN=${RW_VK_SECOND_SCREEN:-1}
+
 $GPTOKEYB "reVC_vk" &
 pm_platform_helper "$GAMEDIR/reVC_vk"
 START=$SECONDS
