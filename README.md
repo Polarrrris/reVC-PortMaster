@@ -54,9 +54,8 @@ in the release zip.
 ## Build from source
 
 The complete source of `reVC_vk` is in [reVC-Vulkan](https://github.com/Polarrrris/reVC-Vulkan): the game,
-the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. The second
-screen is only in this port: `ci/second-screen.patch` for reVC-Vulkan and `ci/librw-second-screen.patch` for its `vendor/librw`,
-which `ci/build.sh` applies.
+the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. librw can
+open a second screen; what is on it is only in this port: `ci/second-screen.patch` for reVC-Vulkan, which `ci/build.sh` applies.
 Follow the guide there for a PC build. For aarch64, cross-compile it with a toolchain file and a Debian 13
 sysroot (SDL2, Vulkan, OpenAL, mpg123):
 
